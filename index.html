@@ -6,7 +6,7 @@
   <title>Dunnas Tecnologia e Arte | Consultoria, Portais e Desenvolvimento</title>
   <meta name="description" content="Tecnologia sólida com olhar criativo para o seu negócio. Consultoria em T.I, Portais Digitais, Manutenção de Sistemas e Desenvolvimento Web e Mobile em Natal/RN." />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 84'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='144' y2='84' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF6B00'/%3E%3Cstop offset='100%25' stop-color='%23FFD54F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 78V24C8 14.06 16.06 6 26 6V22C24.9 22 24 22.9 24 24V78H8Z' fill='%23F57C00'/%3E%3Cpath d='M64 60V24C64 14.06 72.06 6 82 6V22C80.9 22 80 22.9 80 24V60H64Z' fill='%23FF9800'/%3E%3Cpath d='M120 60V6H136V60H120Z' fill='%23FFB300'/%3E%3Cpath d='M26 6C31.9 6 37.4 8.9 40.8 13.7L71.2 57.1C72.4 58.9 74.4 60 76.6 60C78.5 60 80 58.5 80 56.6V60C80 69.94 71.94 78 62 78C56.1 78 50.6 75.1 47.2 70.3L16.8 26.9C15.6 25.1 13.6 24 11.4 24H8C8 14.06 16.06 6 26 6Z' fill='url(%23g)'/%3E%3Cpath d='M82 6C87.9 6 93.4 8.9 96.8 13.7L127.2 57.1C128.4 58.9 130.4 60 132.6 60C134.5 60 136 58.5 136 56.6V60C136 69.94 127.94 78 118 78C112.1 78 106.6 75.1 103.2 70.3L72.8 26.9C71.6 25.1 69.6 24 67.4 24H64C64 14.06 72.06 6 82 6Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 84'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='144' y2='84' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23DC7024'/%3E%3Cstop offset='100%25' stop-color='%23F2C36B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 78V24C8 14.06 16.06 6 26 6V22C24.9 22 24 22.9 24 24V78H8Z' fill='%23D46A20'/%3E%3Cpath d='M64 60V24C64 14.06 72.06 6 82 6V22C80.9 22 80 22.9 80 24V60H64Z' fill='%23E38333'/%3E%3Cpath d='M120 60V6H136V60H120Z' fill='%23ECA048'/%3E%3Cpath d='M26 6C31.9 6 37.4 8.9 40.8 13.7L71.2 57.1C72.4 58.9 74.4 60 76.6 60C78.5 60 80 58.5 80 56.6V60C80 69.94 71.94 78 62 78C56.1 78 50.6 75.1 47.2 70.3L16.8 26.9C15.6 25.1 13.6 24 11.4 24H8C8 14.06 16.06 6 26 6Z' fill='url(%23g)'/%3E%3Cpath d='M82 6C87.9 6 93.4 8.9 96.8 13.7L127.2 57.1C128.4 58.9 130.4 60 132.6 60C134.5 60 136 58.5 136 56.6V60C136 69.94 127.94 78 118 78C112.1 78 106.6 75.1 103.2 70.3L72.8 26.9C71.6 25.1 69.6 24 67.4 24H64C64 14.06 72.06 6 82 6Z' fill='url(%23g)'/%3E%3C/svg%3E" />
 
   <script>
     (function() {
@@ -20,9 +20,13 @@
 
   <style>
     :root {
-      --primary: #FF6B00;
-      --secondary: #FFB800;
-      --gradient: linear-gradient(135deg, #FF6B00 0%, #FFB800 100%);
+      --primary: #DF7426;
+      --secondary: #EBB052;
+      --gradient: linear-gradient(135deg, #D96B20 0%, #EBA948 100%);
+      --cta-bg: linear-gradient(135deg, #C95F18 0%, #DF8D32 100%);
+      --cta-border: transparent;
+      --cta-text: #FFFFFF;
+      --cta-subtext: rgba(255, 255, 255, 0.92);
       --bg-page: #FFFFFF;
       --bg-surface: #FFFFFF;
       --bg-subtle: #F6F7F9;
@@ -31,14 +35,21 @@
       --text-muted: #5A6070;
       --border: #E6E8EE;
       --line-art: #E6E8EE;
-      --icon-bg: rgba(255, 107, 0, 0.08);
-      --badge-bg: rgba(255, 107, 0, 0.08);
+      --icon-bg: rgba(223, 116, 38, 0.09);
+      --badge-bg: rgba(223, 116, 38, 0.09);
       --footer-bg: #181A20;
       --radius: 14px;
       --shadow: 0 12px 32px rgba(24, 26, 32, 0.06);
     }
 
     [data-theme="dark"] {
+      --primary: #E8873C;
+      --secondary: #F0BC68;
+      --gradient: linear-gradient(135deg, #CF6922 0%, #E39F44 100%);
+      --cta-bg: linear-gradient(135deg, #1E1A18 0%, #2B211A 55%, #3A291D 100%);
+      --cta-border: rgba(232, 135, 60, 0.35);
+      --cta-text: #F5F6FA;
+      --cta-subtext: #B4BAC6;
       --bg-page: #0F1117;
       --bg-surface: #171A23;
       --bg-subtle: #13161E;
@@ -47,8 +58,8 @@
       --text-muted: #9CA3AF;
       --border: #252A37;
       --line-art: #2A303E;
-      --icon-bg: rgba(255, 107, 0, 0.14);
-      --badge-bg: rgba(255, 107, 0, 0.14);
+      --icon-bg: rgba(232, 135, 60, 0.13);
+      --badge-bg: rgba(232, 135, 60, 0.13);
       --footer-bg: #0A0B0F;
       --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
@@ -206,12 +217,12 @@
     .btn-primary {
       background: var(--gradient);
       color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(217, 107, 32, 0.22);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(255, 107, 0, 0.35);
+      box-shadow: 0 12px 26px rgba(217, 107, 32, 0.32);
     }
 
     .btn-ghost {
@@ -333,7 +344,7 @@
 
     .service-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(255, 107, 0, 0.5);
+      border-color: rgba(223, 116, 38, 0.45);
     }
 
     .service-icon {
@@ -420,15 +431,18 @@
     }
 
     .cta-card {
-      background: var(--gradient);
+      background: var(--cta-bg);
+      border: 1px solid var(--cta-border);
       border-radius: 20px;
       padding: 56px 48px;
-      color: #FFFFFF;
+      color: var(--cta-text);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 32px;
       flex-wrap: wrap;
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .cta-card h2 {
@@ -437,18 +451,24 @@
     }
 
     .cta-card p {
-      opacity: 0.95;
+      color: var(--cta-subtext);
       max-width: 560px;
     }
 
-    .btn-white {
+    .btn-cta {
       background: #FFFFFF;
       color: #181A20;
     }
 
-    .btn-white:hover {
+    [data-theme="dark"] .btn-cta {
+      background: var(--gradient);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(207, 105, 34, 0.28);
+    }
+
+    .btn-cta:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
 
     footer {
@@ -577,29 +597,29 @@
         <svg width="56" height="33" viewBox="0 0 144 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="hdrP1" x1="16" y1="78" x2="16" y2="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E65100"/>
-      <stop offset="65%" stop-color="#F57C00"/>
-      <stop offset="100%" stop-color="#FF9800"/>
+      <stop offset="0%" stop-color="#C85A17"/>
+      <stop offset="65%" stop-color="#DC7024"/>
+      <stop offset="100%" stop-color="#E88636"/>
     </linearGradient>
     <linearGradient id="hdrD1" x1="18" y1="12" x2="66" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF8F00"/>
-      <stop offset="70%" stop-color="#FFA726"/>
-      <stop offset="100%" stop-color="#FFB300"/>
+      <stop offset="0%" stop-color="#DE7528"/>
+      <stop offset="70%" stop-color="#E68A38"/>
+      <stop offset="100%" stop-color="#ECA048"/>
     </linearGradient>
     <linearGradient id="hdrP2" x1="72" y1="68" x2="72" y2="12" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFB300"/>
-      <stop offset="55%" stop-color="#FF8F00"/>
-      <stop offset="100%" stop-color="#F57C00"/>
+      <stop offset="0%" stop-color="#E89A42"/>
+      <stop offset="55%" stop-color="#DE7528"/>
+      <stop offset="100%" stop-color="#CC621B"/>
     </linearGradient>
     <linearGradient id="hdrD2" x1="74" y1="12" x2="122" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFB300"/>
-      <stop offset="60%" stop-color="#FFCA28"/>
-      <stop offset="100%" stop-color="#FFD54F"/>
+      <stop offset="0%" stop-color="#E89B44"/>
+      <stop offset="60%" stop-color="#EEB258"/>
+      <stop offset="100%" stop-color="#F2C36B"/>
     </linearGradient>
     <linearGradient id="hdrP3" x1="128" y1="68" x2="128" y2="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F57C00"/>
-      <stop offset="45%" stop-color="#FFB300"/>
-      <stop offset="100%" stop-color="#FFD54F"/>
+      <stop offset="0%" stop-color="#D46A20"/>
+      <stop offset="45%" stop-color="#E89B44"/>
+      <stop offset="100%" stop-color="#F2C36B"/>
     </linearGradient>
   </defs>
 
@@ -665,21 +685,21 @@
         <svg viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="wave1" x1="40" y1="80" x2="460" y2="280" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FF6B00" />
-              <stop offset="100%" stop-color="#FFB800" />
+              <stop offset="0%" stop-color="#D96B20" />
+              <stop offset="100%" stop-color="#EBA948" />
             </linearGradient>
             <linearGradient id="wave2" x1="80" y1="140" x2="440" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.22" />
-              <stop offset="100%" stop-color="#FFB800" stop-opacity="0.06" />
+              <stop offset="0%" stop-color="#D96B20" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#EBA948" stop-opacity="0.05" />
             </linearGradient>
           </defs>
           <line class="tech-line" x1="70" y1="70" x2="210" y2="70" stroke-width="2" />
-          <circle cx="215" cy="70" r="4" fill="#FF6B00" />
+          <circle cx="215" cy="70" r="4" fill="#DF7426" />
           <line class="tech-line" x1="290" y1="295" x2="430" y2="295" stroke-width="2" />
-          <circle cx="285" cy="295" r="4" fill="#FFB800" />
+          <circle cx="285" cy="295" r="4" fill="#EBB052" />
           <path d="M35 245C110 155 185 155 260 225C335 295 405 255 465 165L465 280C390 320 315 315 245 255C175 195 105 215 35 275Z" fill="url(#wave2)" />
           <path d="M45 210C125 115 205 125 280 195C355 265 415 215 460 130" stroke="url(#wave1)" stroke-width="14" stroke-linecap="round" />
-          <path d="M75 245C150 165 220 175 290 235C355 290 415 255 455 185" stroke="#FF6B00" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+          <path d="M75 245C150 165 220 175 290 235C355 290 415 255 455 185" stroke="#DF7426" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round" />
         </svg>
       </div>
     </div>
@@ -693,7 +713,6 @@
       </div>
 
       <div class="services-grid">
-        <!-- Card 1 -->
         <article class="service-card">
           <div class="service-icon">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -707,7 +726,6 @@
           </p>
         </article>
 
-        <!-- Card 2 (CNAE 63.19-4-00 - Opção 1) -->
         <article class="service-card">
           <div class="service-icon">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -722,7 +740,6 @@
           </p>
         </article>
 
-        <!-- Card 3 -->
         <article class="service-card">
           <div class="service-icon">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -736,7 +753,6 @@
           </p>
         </article>
 
-        <!-- Card 4 -->
         <article class="service-card">
           <div class="service-icon">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -796,7 +812,7 @@
           <h2>Pronto para tirar seu projeto do papel?</h2>
           <p>Converse diretamente com nossa equipe e descubra a melhor solução técnica para a sua empresa.</p>
         </div>
-        <a href="https://wa.me/5584994410121?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dunnas%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="btn btn-white">
+        <a href="https://wa.me/5584994410121?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dunnas%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="btn btn-cta">
           Iniciar conversa no WhatsApp
         </a>
       </div>
@@ -811,29 +827,29 @@
             <svg width="48" height="28" viewBox="0 0 144 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <linearGradient id="ftrP1" x1="16" y1="78" x2="16" y2="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E65100"/>
-      <stop offset="65%" stop-color="#F57C00"/>
-      <stop offset="100%" stop-color="#FF9800"/>
+      <stop offset="0%" stop-color="#C85A17"/>
+      <stop offset="65%" stop-color="#DC7024"/>
+      <stop offset="100%" stop-color="#E88636"/>
     </linearGradient>
     <linearGradient id="ftrD1" x1="18" y1="12" x2="66" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF8F00"/>
-      <stop offset="70%" stop-color="#FFA726"/>
-      <stop offset="100%" stop-color="#FFB300"/>
+      <stop offset="0%" stop-color="#DE7528"/>
+      <stop offset="70%" stop-color="#E68A38"/>
+      <stop offset="100%" stop-color="#ECA048"/>
     </linearGradient>
     <linearGradient id="ftrP2" x1="72" y1="68" x2="72" y2="12" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFB300"/>
-      <stop offset="55%" stop-color="#FF8F00"/>
-      <stop offset="100%" stop-color="#F57C00"/>
+      <stop offset="0%" stop-color="#E89A42"/>
+      <stop offset="55%" stop-color="#DE7528"/>
+      <stop offset="100%" stop-color="#CC621B"/>
     </linearGradient>
     <linearGradient id="ftrD2" x1="74" y1="12" x2="122" y2="74" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFB300"/>
-      <stop offset="60%" stop-color="#FFCA28"/>
-      <stop offset="100%" stop-color="#FFD54F"/>
+      <stop offset="0%" stop-color="#E89B44"/>
+      <stop offset="60%" stop-color="#EEB258"/>
+      <stop offset="100%" stop-color="#F2C36B"/>
     </linearGradient>
     <linearGradient id="ftrP3" x1="128" y1="68" x2="128" y2="6" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F57C00"/>
-      <stop offset="45%" stop-color="#FFB300"/>
-      <stop offset="100%" stop-color="#FFD54F"/>
+      <stop offset="0%" stop-color="#D46A20"/>
+      <stop offset="45%" stop-color="#E89B44"/>
+      <stop offset="100%" stop-color="#F2C36B"/>
     </linearGradient>
   </defs>
 
