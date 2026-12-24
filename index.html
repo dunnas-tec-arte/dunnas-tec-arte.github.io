@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunnas Tecnologia e Arte | Consultoria, Sistemas e Desenvolvimento</title>
+  <meta name="description" content="Tecnologia sólida com olhar criativo para o seu negócio. Consultoria em T.I, Manutenção de Sistemas e Desenvolvimento Web e Mobile em Natal/RN." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='92' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF6B00'/%3E%3Cstop offset='100%25' stop-color='%23FFB800'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 54V18C8 11.5 16.5 8.8 20.5 14L41 42V18C41 11.5 49.5 8.8 53.5 14L74 42V12' stroke='url(%23g)' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M84 12V48C84 54.5 75.5 57.2 71.5 52L51 24' stroke='url(%23g)' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --primary: #FF6B00;
+      --secondary: #FFB800;
+      --gradient: linear-gradient(135deg, #FF6B00 0%, #FFB800 100%);
+      --dark: #181A20;
+      --text-muted: #5A6070;
+      --bg-light: #F6F7F9;
+      --white: #FFFFFF;
+      --border: #E6E8EE;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(24, 26, 32, 0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--dark);
+      background-color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .logo-text .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--dark);
+    }
+
+    .logo-text .brand-sub {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a.nav-link {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--dark);
+      transition: color 0.2s ease;
+    }
+
+    nav a.nav-link:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(255, 107, 0, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--dark);
+      padding: 12px 18px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 88px 0 96px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      background: rgba(255, 107, 0, 0.08);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+    }
+
+    .services {
+      background-color: var(--bg-light);
+      padding: 96px 0;
+    }
+
+    .section-header {
+      margin-bottom: 52px;
+    }
+
+    .section-tag {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 107, 0, 0.4);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--primary);
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+
+    .service-card p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .about {
+      padding: 96px 0;
+    }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-box h2 {
+      font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+      margin-bottom: 16px;
+    }
+
+    .about-box p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .pillar-item {
+      background: var(--bg-light);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .pillar-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .pillar-item span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .cta-section {
+      padding: 0 0 96px;
+    }
+
+    .cta-card {
+      background: var(--gradient);
+      border-radius: 20px;
+      padding: 56px 48px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .cta-card h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+
+    .cta-card p {
+      opacity: 0.95;
+      max-width: 560px;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--dark);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    footer {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 56px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand .brand-title {
+      color: var(--white);
+    }
+
+    .footer-brand .brand-sub {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .footer-tagline {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.8);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--dark);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 56px 0 64px;
+      }
+
+      .about-box {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 18px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-card {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="logo" aria-label="Dunnas Tecnologia e Arte">
+        <svg width="46" height="32" viewBox="0 0 92 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dunnasGrad" x1="0" y1="0" x2="92" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF6B00" />
+              <stop offset="100%" stop-color="#FFB800" />
+            </linearGradient>
+          </defs>
+          <path d="M8 54V18C8 11.5 16.5 8.8 20.5 14L41 42V18C41 11.5 49.5 8.8 53.5 14L74 42V12" stroke="url(#dunnasGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M84 12V48C84 54.5 75.5 57.2 71.5 52L51 24" stroke="url(#dunnasGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="logo-text">
+          <span class="brand-title">DUNNAS</span>
+          <span class="brand-sub">Tecnologia e Arte</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">&#9776;</button>
+
+      <nav id="mainNav">
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#contato" class="nav-link">Contato</a>
+        <a href="https://wa.me/5584999990000?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Dunnas." target="_blank" rel="noopener" class="btn btn-primary">
+          Falar com a gente
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Natal &bull; RN</span>
+        <h1>Tecnologia sólida com olhar criativo para o seu negócio.</h1>
+        <p>
+          Desenvolvemos soluções digitais de alta performance unindo engenharia de software, design estratégico e inovação sob medida para a sua empresa.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5584999990000?text=Ol%C3%A1!%20Quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20Dunnas." target="_blank" rel="noopener" class="btn btn-primary">
+            Solicitar orçamento
+          </a>
+          <a href="#servicos" class="btn btn-ghost">
+            Conhecer soluções &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wave1" x1="40" y1="80" x2="460" y2="280" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF6B00" />
+              <stop offset="100%" stop-color="#FFB800" />
+            </linearGradient>
+            <linearGradient id="wave2" x1="80" y1="140" x2="440" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF6B00" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#FFB800" stop-opacity="0.06" />
+            </linearGradient>
+          </defs>
+          <line x1="70" y1="70" x2="210" y2="70" stroke="#E6E8EE" stroke-width="2" />
+          <circle cx="215" cy="70" r="4" fill="#FF6B00" />
+          <line x1="290" y1="295" x2="430" y2="295" stroke="#E6E8EE" stroke-width="2" />
+          <circle cx="285" cy="295" r="4" fill="#FFB800" />
+          <path d="M35 245C110 155 185 155 260 225C335 295 405 255 465 165L465 280C390 320 315 315 245 255C175 195 105 215 35 275Z" fill="url(#wave2)" />
+          <path d="M45 210C125 115 205 125 280 195C355 265 415 215 460 130" stroke="url(#wave1)" stroke-width="14" stroke-linecap="round" />
+          <path d="M75 245C150 165 220 175 290 235C355 290 415 255 455 185" stroke="#FF6B00" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">O que fazemos</span>
+        <h2>Nossos Serviços</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </div>
+          <h3>Consultoria em T.I</h3>
+          <p>
+            Planejamento estratégico de infraestrutura, arquitetura de sistemas, segurança e transformação digital focada em eficiência e redução de custos.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <h3>Manutenção e Suporte de Sistemas</h3>
+          <p>
+            Monitoramento contínuo, correção ágil, evolução de código legado e otimização de plataformas para garantir estabilidade e disponibilidade total.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <h3>Desenvolvimento de Aplicações Web e Mobile</h3>
+          <p>
+            Sistemas web modernos, APIs, aplicativos móveis e plataformas sob medida com design intuitivo, código limpo e arquitetura escalável.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="about">
+    <div class="container">
+      <div class="about-box">
+        <div>
+          <span class="section-tag">Sobre a Dunnas</span>
+          <h2>Onde a precisão da engenharia encontra o cuidado estético.</h2>
+          <p>
+            Sediada em Natal/RN, a <strong>Dunnas Tecnologia e Arte</strong> nasceu com a proposta de entregar software confiável sem abrir mão da experiência visual e da clareza para quem usa.
+          </p>
+          <p>
+            Atuamos desde o diagnóstico técnico até a entrega e sustentação contínua de produtos digitais.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-item">
+            <strong>Código &amp; Arquitetura</strong>
+            <span>Soluções robustas, seguras e preparadas para crescer.</span>
+          </div>
+          <div class="pillar-item">
+            <strong>Design &amp; Experiência</strong>
+            <span>Interfaces limpas pensadas para o usuário final.</span>
+          </div>
+          <div class="pillar-item">
+            <strong>Atendimento Próximo</strong>
+            <span>Comunicação direta e transparente em cada etapa.</span>
+          </div>
+          <div class="pillar-item">
+            <strong>Continuidade</strong>
+            <span>Suporte técnico dedicado após a implantação.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div>
+          <h2>Pronto para tirar seu projeto do papel?</h2>
+          <p>Converse diretamente com nossa equipe e descubra a melhor solução técnica para a sua empresa.</p>
+        </div>
+        <a href="https://wa.me/5584999990000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Dunnas%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" class="btn btn-white">
+          Iniciar conversa no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <svg width="40" height="28" viewBox="0 0 92 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 54V18C8 11.5 16.5 8.8 20.5 14L41 42V18C41 11.5 49.5 8.8 53.5 14L74 42V12" stroke="#FF6B00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M84 12V48C84 54.5 75.5 57.2 71.5 52L51 24" stroke="#FFB800" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="logo-text">
+              <span class="brand-title">DUNNAS</span>
+              <span class="brand-sub">Tecnologia e Arte</span>
+            </div>
+          </div>
+          <p class="footer-tagline">Natal, RN &bull; Inovação, software e design sob medida.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#inicio">Início</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="mailto:contato@dunnastecnologia.com.br">contato@dunnastecnologia.com.br</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Dunnas Tecnologia e Arte. Todos os direitos reservados.</span>
+        <span>Desenvolvido com tecnologia e arte.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('active');
+    });
+
+    document.querySelectorAll('#mainNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
