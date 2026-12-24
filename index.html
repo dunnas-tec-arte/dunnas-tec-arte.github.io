@@ -8,18 +8,49 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 84'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='144' y2='84' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF6B00'/%3E%3Cstop offset='100%25' stop-color='%23FFD54F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 78V24C8 14.06 16.06 6 26 6V22C24.9 22 24 22.9 24 24V78H8Z' fill='%23F57C00'/%3E%3Cpath d='M64 60V24C64 14.06 72.06 6 82 6V22C80.9 22 80 22.9 80 24V60H64Z' fill='%23FF9800'/%3E%3Cpath d='M120 60V6H136V60H120Z' fill='%23FFB300'/%3E%3Cpath d='M26 6C31.9 6 37.4 8.9 40.8 13.7L71.2 57.1C72.4 58.9 74.4 60 76.6 60C78.5 60 80 58.5 80 56.6V60C80 69.94 71.94 78 62 78C56.1 78 50.6 75.1 47.2 70.3L16.8 26.9C15.6 25.1 13.6 24 11.4 24H8C8 14.06 16.06 6 26 6Z' fill='url(%23g)'/%3E%3Cpath d='M82 6C87.9 6 93.4 8.9 96.8 13.7L127.2 57.1C128.4 58.9 130.4 60 132.6 60C134.5 60 136 58.5 136 56.6V60C136 69.94 127.94 78 118 78C112.1 78 106.6 75.1 103.2 70.3L72.8 26.9C71.6 25.1 69.6 24 67.4 24H64C64 14.06 72.06 6 82 6Z' fill='url(%23g)'/%3E%3C/svg%3E" />
 
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('dunnas-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <style>
     :root {
       --primary: #FF6B00;
       --secondary: #FFB800;
       --gradient: linear-gradient(135deg, #FF6B00 0%, #FFB800 100%);
-      --dark: #181A20;
+      --bg-page: #FFFFFF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F6F7F9;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --text-main: #181A20;
       --text-muted: #5A6070;
-      --bg-light: #F6F7F9;
-      --white: #FFFFFF;
       --border: #E6E8EE;
+      --line-art: #E6E8EE;
+      --icon-bg: rgba(255, 107, 0, 0.08);
+      --badge-bg: rgba(255, 107, 0, 0.08);
+      --footer-bg: #181A20;
       --radius: 14px;
       --shadow: 0 12px 32px rgba(24, 26, 32, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0F1117;
+      --bg-surface: #171A23;
+      --bg-subtle: #13161E;
+      --header-bg: rgba(15, 17, 23, 0.9);
+      --text-main: #F3F5F9;
+      --text-muted: #9CA3AF;
+      --border: #252A37;
+      --line-art: #2A303E;
+      --icon-bg: rgba(255, 107, 0, 0.14);
+      --badge-bg: rgba(255, 107, 0, 0.14);
+      --footer-bg: #0A0B0F;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -34,10 +65,11 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--dark);
-      background-color: var(--white);
+      color: var(--text-main);
+      background-color: var(--bg-page);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     h1, h2, h3, .brand-title {
@@ -61,9 +93,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .nav-wrapper {
@@ -89,7 +122,7 @@
       font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--dark);
+      color: var(--text-main);
     }
 
     .logo-text .brand-sub {
@@ -101,21 +134,59 @@
       margin-top: 2px;
     }
 
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     nav {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
     }
 
     nav a.nav-link {
       font-size: 0.95rem;
       font-weight: 500;
-      color: var(--dark);
+      color: var(--text-main);
       transition: color 0.2s ease;
     }
 
     nav a.nav-link:hover {
       color: var(--primary);
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    [data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
     }
 
     .btn {
@@ -134,7 +205,7 @@
 
     .btn-primary {
       background: var(--gradient);
-      color: var(--white);
+      color: #FFFFFF;
       box-shadow: 0 8px 20px rgba(255, 107, 0, 0.25);
     }
 
@@ -145,7 +216,7 @@
 
     .btn-ghost {
       background: transparent;
-      color: var(--dark);
+      color: var(--text-main);
       padding: 12px 18px;
     }
 
@@ -174,7 +245,7 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--primary);
-      background: rgba(255, 107, 0, 0.08);
+      background: var(--badge-bg);
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 20px;
@@ -184,7 +255,7 @@
       font-size: clamp(2.25rem, 4vw, 3.4rem);
       font-weight: 800;
       line-height: 1.12;
-      color: var(--dark);
+      color: var(--text-main);
       margin-bottom: 20px;
     }
 
@@ -214,9 +285,15 @@
       height: auto;
     }
 
+    .hero-art .tech-line {
+      stroke: var(--line-art);
+      transition: stroke 0.25s ease;
+    }
+
     .services {
-      background-color: var(--bg-light);
+      background-color: var(--bg-subtle);
       padding: 96px 0;
+      transition: background-color 0.25s ease;
     }
 
     .section-header {
@@ -236,7 +313,7 @@
     .section-header h2 {
       font-size: clamp(1.8rem, 3vw, 2.4rem);
       font-weight: 800;
-      color: var(--dark);
+      color: var(--text-main);
     }
 
     .services-grid {
@@ -246,24 +323,24 @@
     }
 
     .service-card {
-      background: var(--white);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 36px 30px;
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .service-card:hover {
       transform: translateY(-6px);
-      border-color: rgba(255, 107, 0, 0.4);
+      border-color: rgba(255, 107, 0, 0.5);
     }
 
     .service-icon {
       width: 54px;
       height: 54px;
       border-radius: 12px;
-      background: rgba(255, 107, 0, 0.08);
+      background: var(--icon-bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -275,7 +352,7 @@
       font-size: 1.25rem;
       font-weight: 700;
       margin-bottom: 12px;
-      color: var(--dark);
+      color: var(--text-main);
     }
 
     .service-card p {
@@ -293,16 +370,18 @@
       grid-template-columns: 1fr 1fr;
       gap: 48px;
       align-items: center;
-      background: var(--white);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 48px;
       box-shadow: var(--shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .about-box h2 {
       font-size: clamp(1.6rem, 2.6vw, 2.1rem);
       margin-bottom: 16px;
+      color: var(--text-main);
     }
 
     .about-box p {
@@ -317,15 +396,17 @@
     }
 
     .pillar-item {
-      background: var(--bg-light);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       padding: 20px;
       border-radius: 12px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .pillar-item strong {
       display: block;
       font-size: 1.05rem;
-      color: var(--dark);
+      color: var(--text-main);
       margin-bottom: 4px;
     }
 
@@ -342,7 +423,7 @@
       background: var(--gradient);
       border-radius: 20px;
       padding: 56px 48px;
-      color: var(--white);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -361,19 +442,20 @@
     }
 
     .btn-white {
-      background: var(--white);
-      color: var(--dark);
+      background: #FFFFFF;
+      color: #181A20;
     }
 
     .btn-white:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     }
 
     footer {
-      background-color: var(--dark);
-      color: var(--white);
+      background-color: var(--footer-bg);
+      color: #FFFFFF;
       padding: 56px 0 36px;
+      border-top: 1px solid var(--border);
     }
 
     .footer-top {
@@ -387,7 +469,7 @@
     }
 
     .footer-brand .brand-title {
-      color: var(--white);
+      color: #FFFFFF;
     }
 
     .footer-brand .brand-sub {
@@ -433,7 +515,7 @@
       border: none;
       font-size: 1.5rem;
       cursor: pointer;
-      color: var(--dark);
+      color: var(--text-main);
     }
 
     @media (max-width: 920px) {
@@ -466,7 +548,7 @@
         top: 80px;
         left: 0;
         right: 0;
-        background: var(--white);
+        background: var(--bg-page);
         flex-direction: column;
         padding: 24px;
         border-bottom: 1px solid var(--border);
@@ -521,19 +603,10 @@
     </linearGradient>
   </defs>
 
-  <!-- Pillar 1 (Left vertical bar with top-left arch) -->
   <path d="M8 78V24C8 14.0589 16.0589 6 26 6V22C24.8954 22 24 22.8954 24 24V78H8Z" fill="url(#hdrP1)"/>
-
-  <!-- Pillar 2 (Middle vertical bar with top arch, tucked behind valley 1) -->
   <path d="M64 60V24C64 14.0589 72.0589 6 82 6V22C80.8954 22 80 22.8954 80 24V60H64Z" fill="url(#hdrP2)"/>
-
-  <!-- Pillar 3 (Right vertical bar, tucked behind valley 2) -->
   <path d="M120 60V6H136V60H120Z" fill="url(#hdrP3)"/>
-
-  <!-- Ribbon 1: Top-left arch -> Diagonal 1 -> Bottom valley 1 -->
   <path d="M26 6C31.9 6 37.4 8.9 40.8 13.7L71.2 57.1C72.4 58.9 74.4 60 76.6 60C78.5 60 80 58.5 80 56.6V60C80 69.9411 71.9411 78 62 78C56.1 78 50.6 75.1 47.2 70.3L16.8 26.9C15.6 25.1 13.6 24 11.4 24H8C8 14.0589 16.0589 6 26 6Z" fill="url(#hdrD1)"/>
-
-  <!-- Ribbon 2: Top-middle arch -> Diagonal 2 -> Bottom valley 2 -->
   <path d="M82 6C87.9 6 93.4 8.9 96.8 13.7L127.2 57.1C128.4 58.9 130.4 60 132.6 60C134.5 60 136 58.5 136 56.6V60C136 69.9411 127.941 78 118 78C112.1 78 106.6 75.1 103.2 70.3L72.8 26.9C71.6 25.1 69.6 24 67.4 24H64C64 14.0589 72.0589 6 82 6Z" fill="url(#hdrD2)"/>
 </svg>
         <div class="logo-text">
@@ -542,16 +615,31 @@
         </div>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">&#9776;</button>
+      <div class="nav-controls">
+        <nav id="mainNav">
+          <a href="#servicos" class="nav-link">Serviços</a>
+          <a href="#sobre" class="nav-link">Sobre</a>
+          <a href="#contato" class="nav-link">Contato</a>
+          <a href="https://wa.me/5584994410121?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Dunnas." target="_blank" rel="noopener" class="btn btn-primary">
+            Falar com a gente
+          </a>
+        </nav>
 
-      <nav id="mainNav">
-        <a href="#servicos" class="nav-link">Serviços</a>
-        <a href="#sobre" class="nav-link">Sobre</a>
-        <a href="#contato" class="nav-link">Contato</a>
-        <a href="https://wa.me/5584994410121?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Dunnas." target="_blank" rel="noopener" class="btn btn-primary">
-          Falar com a gente
-        </a>
-      </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">&#9776;</button>
+      </div>
     </div>
   </header>
 
@@ -585,9 +673,9 @@
               <stop offset="100%" stop-color="#FFB800" stop-opacity="0.06" />
             </linearGradient>
           </defs>
-          <line x1="70" y1="70" x2="210" y2="70" stroke="#E6E8EE" stroke-width="2" />
+          <line class="tech-line" x1="70" y1="70" x2="210" y2="70" stroke-width="2" />
           <circle cx="215" cy="70" r="4" fill="#FF6B00" />
-          <line x1="290" y1="295" x2="430" y2="295" stroke="#E6E8EE" stroke-width="2" />
+          <line class="tech-line" x1="290" y1="295" x2="430" y2="295" stroke-width="2" />
           <circle cx="285" cy="295" r="4" fill="#FFB800" />
           <path d="M35 245C110 155 185 155 260 225C335 295 405 255 465 165L465 280C390 320 315 315 245 255C175 195 105 215 35 275Z" fill="url(#wave2)" />
           <path d="M45 210C125 115 205 125 280 195C355 265 415 215 460 130" stroke="url(#wave1)" stroke-width="14" stroke-linecap="round" />
@@ -731,19 +819,10 @@
     </linearGradient>
   </defs>
 
-  <!-- Pillar 1 (Left vertical bar with top-left arch) -->
   <path d="M8 78V24C8 14.0589 16.0589 6 26 6V22C24.8954 22 24 22.8954 24 24V78H8Z" fill="url(#ftrP1)"/>
-
-  <!-- Pillar 2 (Middle vertical bar with top arch, tucked behind valley 1) -->
   <path d="M64 60V24C64 14.0589 72.0589 6 82 6V22C80.8954 22 80 22.8954 80 24V60H64Z" fill="url(#ftrP2)"/>
-
-  <!-- Pillar 3 (Right vertical bar, tucked behind valley 2) -->
   <path d="M120 60V6H136V60H120Z" fill="url(#ftrP3)"/>
-
-  <!-- Ribbon 1: Top-left arch -> Diagonal 1 -> Bottom valley 1 -->
   <path d="M26 6C31.9 6 37.4 8.9 40.8 13.7L71.2 57.1C72.4 58.9 74.4 60 76.6 60C78.5 60 80 58.5 80 56.6V60C80 69.9411 71.9411 78 62 78C56.1 78 50.6 75.1 47.2 70.3L16.8 26.9C15.6 25.1 13.6 24 11.4 24H8C8 14.0589 16.0589 6 26 6Z" fill="url(#ftrD1)"/>
-
-  <!-- Ribbon 2: Top-middle arch -> Diagonal 2 -> Bottom valley 2 -->
   <path d="M82 6C87.9 6 93.4 8.9 96.8 13.7L127.2 57.1C128.4 58.9 130.4 60 132.6 60C134.5 60 136 58.5 136 56.6V60C136 69.9411 127.941 78 118 78C112.1 78 106.6 75.1 103.2 70.3L72.8 26.9C71.6 25.1 69.6 24 67.4 24H64C64 14.0589 72.0589 6 82 6Z" fill="url(#ftrD2)"/>
 </svg>
             <div class="logo-text">
@@ -773,6 +852,7 @@
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
+    const themeToggle = document.getElementById('themeToggle');
 
     menuToggle.addEventListener('click', () => {
       mainNav.classList.toggle('active');
@@ -782,6 +862,17 @@
       link.addEventListener('click', () => {
         mainNav.classList.remove('active');
       });
+    });
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('dunnas-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('dunnas-theme', 'dark');
+      }
     });
   </script>
 </body>
